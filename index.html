@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Kiss Day 💋</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #1a001f, #2d0036, #3a0a4a);
+    color: white;
+    overflow: hidden;
+}
+
+/* Center container */
+.container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Romantic heading */
+h1 {
+    font-size: 50px;
+    color: #ff9de2;
+    text-shadow: 0 0 20px rgba(255, 105, 180, 0.6);
+}
+
+/* Soft romantic button */
+button {
+    margin-top: 25px;
+    padding: 14px 38px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ff4da6, #ff1a75);
+    color: white;
+    cursor: pointer;
+    transition: 0.4s;
+    box-shadow: 0 0 20px rgba(255, 20, 147, 0.6);
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 30px rgba(255, 20, 147, 0.9);
+}
+
+/* Slideshow section */
+#slideshow {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+/* Media container */
+#mediaContainer img,
+#mediaContainer video {
+    width: 350px;
+    height: 440px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 0 35px rgba(255, 105, 180, 0.7);
+    transition: opacity 1s ease-in-out;
+}
+
+/* Romantic message */
+.message {
+    margin-top: 20px;
+    font-size: 20px;
+    color: #ffc2f0;
+    text-align: center;
+    max-width: 400px;
+    line-height: 1.6;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="firstPage">
+    <h1>Happy Kiss Day ladooo💋</h1>
+    <button onclick="startSurprise()">For You ❤️</button>
+</div>
+
+<div class="container" id="slideshow">
+    <div id="mediaContainer"></div>
+
+    <div class="message">
+        A kiss is never just a kiss…
+        it’s a quiet language only our hearts understand.
+        It carries trust, comfort, and a promise
+        that no matter what happens,we stand together.
+        When our lips meet,
+        it feels like the world pauses for a second
+        just to let our bond grow stronger.
+        In that soft moment,
+        I feel your love, your faith in me,
+        and the safety of knowing we belong to each other.
+        Every kiss is a reminder
+        that what we share isn’t ordinary —
+        it’s built on trust, respect, and a connection
+        that words could never fully explain.
+
+        Your kiss is my favorite place to stay 💕  
+        Happy Kiss Day, my love 💜✨
+    </div>
+</div>
+
+<!-- Music -->
+<audio id="bgMusic" loop>
+    <source src="zara.mp3" type="audio/mp3">
+</audio>
+
+<script>
+const media = [
+    "K1.jpg",
+    "K2.jpg",
+    "K3.gif",
+    "denji.mp4"
+];
+
+let currentIndex = 0;
+const container = document.getElementById("mediaContainer");
+
+function showMedia(src) {
+    container.innerHTML = "";
+
+    let element;
+
+    if (src.endsWith(".mp4")) {
+        element = document.createElement("video");
+        element.src = src;
+        element.autoplay = true;
+        element.loop = true;
+        element.muted = true;
+    } else {
+        element = document.createElement("img");
+        element.src = src;
+    }
+
+    element.style.opacity = 0;
+    container.appendChild(element);
+
+    setTimeout(() => element.style.opacity = 1, 100);
+}
+
+function startSurprise() {
+    document.getElementById("firstPage").style.display = "none";
+    document.getElementById("slideshow").style.display = "flex";
+    document.getElementById("bgMusic").play();
+
+    showMedia(media[currentIndex]);
+
+    setInterval(() => {
+        currentIndex = (currentIndex + 1) % media.length;
+        showMedia(media[currentIndex]);
+    }, 3500);
+}
+</script>
+
+</body>
+</html>
